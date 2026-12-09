@@ -1,2 +1,18 @@
-# rpg-python
-Jogo RPG desenvolvido em Python para praticar lógica de programação e aplicar conceitos aprendidos durante os estudos.
+# RPG Python ⚔️
+
+Projeto de RPG desenvolvido em Python com o objetivo de praticar e aplicar conceitos de programação.
+
+## Funcionalidades
+- Sistema de combate
+- Seleção de inimigos
+- Sistema de vida e dano
+- Inventário e loja
+- Sistema de ouro e experiência
+- Evolução de personagem
+
+## Tecnologias
+- Python
+- Git
+
+## Status
+🚧 Em desenvolvimento.
