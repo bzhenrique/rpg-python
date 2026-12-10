@@ -1,33 +1,51 @@
 import random
 from time import sleep
 
-#colocar as regras e como funciona o jogo, como o jogador pode evoluir, como ele pode ganhar dinheiro, como ele pode comprar itens, etc.
+# colocar as regras e como funciona o jogo, como o jogador pode evoluir, como ele pode ganhar dinheiro, como ele pode comprar itens, etc.
 
 nome = str(input('Digite o nome do seu personagem: ')).capitalize()
 life = 100
-melee = 40
+melee = 23
 gold = 0
 level = 1
 store = {'Poção de vida': 10, 'Poção de força': 15, 'Sair da loja': 0}
 
-lista = ('Wyvern da Montanha', 'Grifo do Príncipe', 'Gnomo da Floresta')#, 'Lobo-Terrível'
-inimigo = random.choice(lista)
+lista_minion = ('Lobo-Terrível', 'Harpia', 'Treant')
+minion = random.choice(lista_minion)
+
+minions = {
+    'Lobo-Terrível': {
+        'enemy_life': random.choice([37, 41]),
+        'attack': random.choice([16, 17])
+    },
+    'Harpia': {
+        'enemy_life': random.choice([34, 36]),
+        'attack': random.choice([14, 15])
+    },
+    'Treant': {
+        'enemy_life': random.choice([29, 32]),
+        'attack': random.choice([12, 13])
+    }
+}
+
+lista_boss = ('Wyvern da Montanha', 'Grifo do Príncipe', 'Gnomo da Floresta')
+boss = random.choice(lista_boss)
 
 print()
 
-inimigos = {
-    'Wyvern da Montanha': 180, 
-    'Grifo do Príncipe': 160, 
+bosses = {
+    'Wyvern da Montanha': 180,
+    'Grifo do Príncipe': 160,
     'Gnomo da Floresta': 120
 }
-#colocar opções pra onde ele pode ir, exemplo: Floresta, Montanha, Castelo, etc. Onde cada lugar tem inimigos específicos de cada lugar, e dependendo do nível do jogador, ele pode enfrentar os bosses, dependendo tb ele pode ir pra outros lugares
+
 sleep(1)
 
 print(f'Main: {nome} | Nível: {level}')
-print(f'HP: {life}/100| MELEE: {melee}/40')
+print(f'HP: {life} | MELEE: {melee}')
 print('- - - - - - - - - - - - - - - - - -')
 
-text = ('''Seja bem-vindo(a) à Vila dos Ferreiros!''')
+text = ('''========== Seja bem-vindo(a) à Vila dos Ferreiros! ==========''')
 
 for letra in text:
     print(letra, end='', flush=True)
@@ -35,44 +53,72 @@ for letra in text:
 print()
 sleep(1)
 
-print('''Sua jornada começa!
-
-1 - Ir para Floresta Sombria
-2 - Ir para Castelo Brilhante 
-3 - Ir para Montanha Suspeita
-4 - Ficar na Vila dos Ferreiros''')
+print()
 
 sleep(1)
-change_one = int(input('Qual será sua escolha? '))
-print()
+def start():
+    while True:
+        print('''1 - Ir para Floresta Sombria
+        2 - Ir para Castelo Brilhante
+        3 - Ir para Montanha Suspeita
+        4 - Sair do jogo''')
+        sleep(1)
+        change_local = int(input('O que deseja fazer? '))
+        print()
+        if change_local == 1:
+            floresta()
+        elif change_local == 2:
+            castelo()
+        elif change_local == 3:
+            montanha()
+        elif change_local == 4:
+            print('Fechando o programa...')
+            break
+        else:
+            print('Escolha inválida! Fechando o programa...')
+            exit()
+
+def floresta():
+    while True:
+        print()
+
+def castelo():
+    while True:
+        print()
+
+def montanha():
+    while True:
+        change_local = input(f'S/N').upper().strip() [0]
+        if change_local == 'S':
+            print('')
+        elif change_local == 'N':
+            print('Você decidiu continuar na Vila dos Ferreiros!')
+            break
+        else:
+            print('Escolha inválida. Fechando o programa...')
+            exit()
 
 if change_one == 1:
-    inimigo = 'Gnomo da Floresta'
+    minion = 'Treant'
+    boss = 'Gnomo da Floresta'
 elif change_one == 2:
-    inimigo = 'Grifo do Príncipe'
+    minion = 'Harpia'
+    boss = 'Grifo do Príncipe'
 elif change_one == 3:
-    inimigo = 'Wyvern da Montanha'
+    minion = 'Lobo-Terrível'
+    boss = 'Wyvern da Montanha'
+elif change_one == 4:
+    exit()
+else:
+    print('ERRO! TENTE NOVAMENTE...')
+    exit()
+
+enemy_life = minions[minion]['enemy_life']
+attack = minions[minion]['attack']
+
 sleep(1)
 
-enemy_life = 0
-if inimigo == 'Wyvern da Montanha':
-    enemy_life = 180
-elif inimigo == 'Grifo do Príncipe':
-    enemy_life = 160
-elif inimigo == 'Gnomo da Floresta':
-    enemy_life = 120
-sleep(1)
-
-attack = 0
-if inimigo == 'Wyvern da Montanha':
-    attack = 40
-elif inimigo == 'Grifo do Príncipe':
-    attack = 30
-elif inimigo == 'Gnomo da Floresta':
-    attack = 25
-sleep(1)
-
-text = (f'Um {inimigo} apareceu...!')
+text = (f'Um {minion} apareceu...!')
 
 for letra in text:
     print(letra, end='', flush=True)
@@ -81,7 +127,7 @@ print()
 sleep(1)
 
 print()
-print(f'Oponente: {inimigo}')
+print(f'Oponente: {minion or boss}')
 print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
 print('- - - - - - - - - - - - - - - - - -')
 sleep(1)
@@ -95,11 +141,11 @@ change_two = int(input('O que deseja fazer? '))
 print()
 
 if change_two == 1:
-    print(f'Você acertou um golpe no {inimigo} causando {melee} de dano!')
+    print(f'Você acertou um golpe no {minion or boss} causando {melee} de dano!')
     print()
     sleep(1)
     enemy_life -= melee
-    print(f'Oponente: {inimigo}')
+    print(f'Oponente: {minion or boss}')
     print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
     print('- - - - - - - - - - - - - - - - - -')
     sleep(1)
@@ -120,26 +166,27 @@ elif change_two == 3:
 else:
     print('Opção inválida! Retorne ao início do jogo e tente novamente.')
     exit()
+
 sleep(1)
 
 while enemy_life > 0 and life > 0:
     life -= attack
     enemy_life -= melee
     if life > 0:
-        print(f'O {inimigo} contra-atacou e causou {attack} de dano!')
+        print(f'O {minion or boss} contra-atacou e causou {attack} de dano!')
         sleep(1)
         print()
         print(f'Main: {nome} | Nível: {level}')
-        print(f'HP: {life}/100 | MELEE: {melee}/40')
+        print(f'HP: {life} | MELEE: {melee}')
         print('- - - - - - - - - - - - - - - - - -')
         print('Pressione ENTER para continuar...')
         input()
         sleep(1)
     if enemy_life > 0:
-        print(f'Você acertou um golpe no {inimigo} causando {melee} de dano!')
+        print(f'Você acertou um golpe no {minion or boss} causando {melee} de dano!')
         sleep(1)
         print()
-        print(f'Oponente: {inimigo}')
+        print(f'Oponente: {minion or boss}')
         print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
         print('- - - - - - - - - - - - - - - - - -')
         print('Pressione ENTER para continuar...')
@@ -147,11 +194,11 @@ while enemy_life > 0 and life > 0:
         sleep(1)
 
 if enemy_life <= 0:
-    print(f'Você derrotou o {inimigo}!')
+    print(f'Você derrotou o {minion or boss}!')
     sleep(1)
     print('-=' * 22)
     print(f'A vitória é sua! Parabéns pela conquista {nome}!')
     print()
     exit()
 
-#a cada vitória, ganha exp e ouro
+# a cada vitória, ganha exp e ouro
