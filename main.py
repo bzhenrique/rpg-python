@@ -3,12 +3,25 @@ from time import sleep
 
 # colocar as regras e como funciona o jogo, como o jogador pode evoluir, como ele pode ganhar dinheiro, como ele pode comprar itens, etc.
 
+# ======================================
+# VARIÁVEIS DO JOGADOR
+# ======================================
+
 nome = str(input('Digite o nome do seu personagem: ')).capitalize()
 life = 100
 melee = 23
 gold = 0
 level = 1
-store = {'Poção de vida': 10, 'Poção de força': 15, 'Sair da loja': 0}
+
+store = {
+    'Poção de vida': 10, 
+    'Poção de força': 15, 
+    'Sair da loja': 0
+}
+
+# ======================================
+# DICIONÁRIO DOS INIMIGOS
+# ======================================
 
 minions = {
     'Lobo-Terrível': {
@@ -25,38 +38,28 @@ minions = {
     }
 }
 
-print()
-
 bosses = {
     'Wyvern da Montanha': 180,
     'Grifo do Príncipe': 160,
     'Gnomo da Floresta': 120
 }
 
-sleep(1)
+# ======================================
+# FUNÇÃO START (MENU PRINCIPAL)
+# ======================================
 
-print(f'Main: {nome} | Nível: {level}')
-print(f'HP: {life} | MELEE: {melee}')
-print('- - - - - - - - - - - - - - - - - -')
-
-text = ('''========== Seja bem-vindo(a) à Vila dos Ferreiros! ==========''')
-
-for letra in text:
-    print(letra, end='', flush=True)
-    sleep(0.05)
-print()
-sleep(1)
-
-print()
-
-sleep(1)
 def start():
+
     while True:
-        print('''1 - Ir para Floresta Sombria
+
+        print(
+        '''1 - Ir para Floresta Sombria
         2 - Ir para Castelo Brilhante
         3 - Ir para Montanha Suspeita
-        4 - Sair do jogo''')
+        4 - Sair do jogo
+        ''')
         sleep(1)
+
         change_local = int(input('O que deseja fazer? '))
 
         if change_local == 1:
@@ -78,16 +81,44 @@ def start():
 
         combate(minion, boss)
 
+# ======================================
+# FUNÇÃO DE COMBATE
+# ======================================
+
+print(f'Main: {nome} | Nível: {level}')
+print(f'HP: {life} | MELEE: {melee}')
+print('- - - - - - - - - - - - - - - - - -')
+
+text = ('''========== Seja bem-vindo(a) à Vila dos Ferreiros! ==========''')
+
+for letra in text:
+    print(letra, end='', flush=True)
+    sleep(0.05)
+print()
+sleep(1)
+
+print()
+
+sleep(1)
+
 def combate(minion, boss):
     global life
     enemy_life = minions[minion]['enemy_life']
     attack = minions[minion]['attack']
 
     print()
+    text = (f'Um {minion} apareceu...!')
+
+    for letra in text:
+        print(letra, end='', flush=True)
+        sleep(0.05)
+
+    print()
+    sleep(1)
+    
     print(f'Oponente: {minion}')
     print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
     print('- - - - - - - - - - - - - - - - - -')
-    sleep(1)
 
 def floresta():
     minion = 'Treant'
@@ -106,87 +137,79 @@ def montanha():
 
 sleep(1)
 
-    text = (f'Um {minion} apareceu...!')
 
-    for letra in text:
-        print(letra, end='', flush=True)
-        sleep(0.05)
+print()
+print(f'Oponente: {minion}')
+print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
+print('- - - - - - - - - - - - - - - - - -')
+sleep(1)
+
+print('''1 - ATAQUE FÍSICO COM A ESPADA
+2 - USAR ITEM
+3 - LOJA''')
+
+sleep(1)
+change_two = int(input('O que deseja fazer? '))
+print()
+
+if change_two == 1:
+    print(f'Você acertou um golpe no {minion} causando {melee} de dano!')
     print()
     sleep(1)
-
-    print()
+    enemy_life -= melee
     print(f'Oponente: {minion}')
     print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
     print('- - - - - - - - - - - - - - - - - -')
     sleep(1)
-
-    print('''1 - ATAQUE FÍSICO COM A ESPADA
-    2 - USAR ITEM
-    3 - LOJA''')
-
+    print('Pressione ENTER para continuar...')
+    input()
+elif change_two == 2:
+    print('Você não possui itens para usar!')
     sleep(1)
-    change_two = int(input('O que deseja fazer? '))
-    print()
+    print('Pressione ENTER para sair...')
+    input()
+    exit()
+elif change_two == 3:
+    print('Você não possui ouro para comprar itens!')
+    sleep(1)
+    print('Pressione ENTER para sair...')
+    input()
+    exit()
+else:
+    print('Opção inválida! Retorne ao início do jogo e tente novamente.')
+    exit()
 
-    if change_two == 1:
-        print(f'Você acertou um golpe no {minion} causando {melee} de dano!')
-        print()
+sleep(1)
+
+while enemy_life > 0 and life > 0:
+    life -= attack
+    enemy_life -= melee
+    if life > 0:
+        print(f'O {minion} contra-atacou e causou {attack} de dano!')
         sleep(1)
-        enemy_life -= melee
+        print()
+        print(f'Main: {nome} | Nível: {level}')
+        print(f'HP: {life} | MELEE: {melee}')
+        print('- - - - - - - - - - - - - - - - - -')
+        print('Pressione ENTER para continuar...')
+        input()
+        sleep(1)
+    if enemy_life > 0:
+        print(f'Você acertou um golpe no {minion} causando {melee} de dano!')
+        sleep(1)
+        print()
         print(f'Oponente: {minion}')
         print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
         print('- - - - - - - - - - - - - - - - - -')
-        sleep(1)
         print('Pressione ENTER para continuar...')
         input()
-    elif change_two == 2:
-        print('Você não possui itens para usar!')
         sleep(1)
-        print('Pressione ENTER para sair...')
-        input()
-        exit()
-    elif change_two == 3:
-        print('Você não possui ouro para comprar itens!')
-        sleep(1)
-        print('Pressione ENTER para sair...')
-        input()
-        exit()
-    else:
-        print('Opção inválida! Retorne ao início do jogo e tente novamente.')
-        exit()
 
+if enemy_life <= 0:
+    print(f'Você derrotou o {minion}!')
     sleep(1)
-
-    while enemy_life > 0 and life > 0:
-        life -= attack
-        enemy_life -= melee
-        if life > 0:
-            print(f'O {minion} contra-atacou e causou {attack} de dano!')
-            sleep(1)
-            print()
-            print(f'Main: {nome} | Nível: {level}')
-            print(f'HP: {life} | MELEE: {melee}')
-            print('- - - - - - - - - - - - - - - - - -')
-            print('Pressione ENTER para continuar...')
-            input()
-            sleep(1)
-        if enemy_life > 0:
-            print(f'Você acertou um golpe no {minion} causando {melee} de dano!')
-            sleep(1)
-            print()
-            print(f'Oponente: {minion}')
-            print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
-            print('- - - - - - - - - - - - - - - - - -')
-            print('Pressione ENTER para continuar...')
-            input()
-            sleep(1)
-
-    if enemy_life <= 0:
-        print(f'Você derrotou o {minion}!')
-        sleep(1)
-        print('-=' * 22)
-        print(f'A vitória é sua! Parabéns pela conquista {nome}!')
-        print()
-        exit()
-        
-        # a cada vitória, ganha exp e ouro
+    print('-=' * 22)
+    print(f'A vitória é sua! Parabéns pela conquista {nome}!')
+    print()
+    exit()
+# a cada vitória, ganha exp e ouro
