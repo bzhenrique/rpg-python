@@ -39,9 +39,18 @@ minions = {
 }
 
 bosses = {
-    'Wyvern da Montanha': 180,
-    'Grifo do Príncipe': 160,
-    'Gnomo da Floresta': 120
+    'Wyvern da Montanha': {
+        'enemy_life': 180,
+        'attack': 57
+    },
+    'Grifo do Príncipe': {
+        'enemy_life': 150,
+        'attack': 49
+    },
+    'Gnomo da Floresta': {
+        'enemy_life': 120,
+        'attack': 41
+    }
 }
 
 # ======================================
@@ -137,13 +146,6 @@ def montanha():
 
 sleep(1)
 
-
-print()
-print(f'Oponente: {minion}')
-print(f'HP: {enemy_life:.0f} | ATTACK: {attack}')
-print('- - - - - - - - - - - - - - - - - -')
-sleep(1)
-
 print('''1 - ATAQUE FÍSICO COM A ESPADA
 2 - USAR ITEM
 3 - LOJA''')
@@ -163,18 +165,21 @@ if change_two == 1:
     sleep(1)
     print('Pressione ENTER para continuar...')
     input()
+
 elif change_two == 2:
     print('Você não possui itens para usar!')
     sleep(1)
     print('Pressione ENTER para sair...')
     input()
     exit()
+
 elif change_two == 3:
     print('Você não possui ouro para comprar itens!')
     sleep(1)
     print('Pressione ENTER para sair...')
     input()
     exit()
+
 else:
     print('Opção inválida! Retorne ao início do jogo e tente novamente.')
     exit()
@@ -184,6 +189,7 @@ sleep(1)
 while enemy_life > 0 and life > 0:
     life -= attack
     enemy_life -= melee
+
     if life > 0:
         print(f'O {minion} contra-atacou e causou {attack} de dano!')
         sleep(1)
@@ -194,6 +200,7 @@ while enemy_life > 0 and life > 0:
         print('Pressione ENTER para continuar...')
         input()
         sleep(1)
+
     if enemy_life > 0:
         print(f'Você acertou um golpe no {minion} causando {melee} de dano!')
         sleep(1)
